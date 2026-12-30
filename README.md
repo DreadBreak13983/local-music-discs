@@ -4,7 +4,7 @@ A standalone Fabric mod for **Minecraft 26.3** that turns vanilla jukeboxes into
 
 ## Features
 
-- **Custom Music Disc** (crafted from any music disc plus one gold ingot), plus optional support for Galacticraft's four legacy discs.
+- **Custom Music Disc** (crafted from any music disc plus one gold ingot). Optional Galacticraft compatibility covers the four **music-less** legacy discs from the **Boobcat Edition 26.3 - Unofficial Fabric Port**. Galacticraft builds whose legacy discs contain built-in music are **not supported**: mixing them with this mod can start their built-in music alongside this mod's audio.
 - **Jukebox interface:** right-click an empty jukebox with a supported disc to insert it and open the interface. Right-clicking a jukebox that already holds a supported disc opens the interface again and does not eject or replace the disc.
 - **Clickable and draggable progress bar**, previous/next, play/pause/resume, Eject and four playback modes: Sequential, Loop list, Shuffle and Repeat one.
 - **Playlist tab:** add URLs and uploaded tracks, play them, remove them; tracks already in the playlist are selected instead of duplicated.
@@ -23,7 +23,7 @@ A standalone Fabric mod for **Minecraft 26.3** that turns vanilla jukeboxes into
 
 - Minecraft **26.3**, Fabric Loader, Fabric API **0.166.2+26.3 or newer for 26.3**.
 - The server and every client that should hear local music need this mod. All copies must be the same build; the mod version is 1.0.0, and older development builds have incompatible jukebox control packets.
-- Optional: Galacticraft with the four legacy disc item IDs.
+- Optional: the **music-removed Boobcat Edition 26.3 - Unofficial Fabric Port**, for its four legacy disc items. Do not use this optional path with a Galacticraft build that gives those items built-in music.
 
 ## Quick start
 
@@ -42,6 +42,7 @@ A standalone Fabric mod for **Minecraft 26.3** that turns vanilla jukeboxes into
 - Seeking decodes from the start of the Ogg stream, so a long seek can take a moment.
 - Speed and pitch are coupled; valid numeric speed is 0.5–2.0.
 - No music is bundled with this mod.
+- Galacticraft legacy discs are recognised by item ID only; the mod does not inspect or control built-in songs. Use this compatibility path only with music-less legacy discs such as those in the Boobcat Edition port. Galacticraft builds that give the same four items built-in music can play two tracks at once and are unsupported.
 
 ## Verified
 
