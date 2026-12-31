@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.0 — restrictions, personal ignore and pause/menu fixes (2027-01-01)
+
+### Added
+
+- Operator commands `/localmusicdiscs denyuse <player>` and `/localmusicdiscs allowuse <player>`. A use-denied player cannot open the jukebox interface, insert/replace or eject a disc, upload or delete, pause/resume, seek, change transport mode/rate/range/volume or start tracks. An interface already open for that player closes with a chat message. The restriction does not block listening by itself.
+- Operator commands `/localmusicdiscs denylisten <player>` and `/localmusicdiscs allowlisten <player>`. A listen-denied player is removed from active playback immediately and receives no prepare/control packets for later tracks. Allowing again applies to the next playback; mid-track rejoin is not supported.
+- Per-player uploader ignore: `/localmusicdiscs ignore <player>`, `/localmusicdiscs unignore <player>` and `/localmusicdiscs ignorelist`. Ignoring filters only uploads owned by that uploader's UUID for that listener, persists per world, stops that uploader's current track immediately and does not affect URL tracks or other listeners. Unignoring applies to the next playback; self-ignore is rejected.
+- Persistent `use_denied.json`, `listen_denied.json` and `ignored_uploaders.json` files in the world's `localmusicdiscs` folder. Uploader names continue to be shown by the existing server-library source tooltip.
+- A use-denied player's local music cannot be paused through the singleplayer ESC menu: the client leaves local music channels running while vanilla pauses other sounds, and the server ignores pause requests from a use-denied listener. If the restriction is applied during an existing menu pause, playback resumes.
+
+### Fixed
+
+- Singleplayer ESC pause could leave the local OpenAL channel paused while the server timeline and progress bar kept moving. The client now sends a menu-pause/menu-resume action tied to the local pause, and the server freezes and resumes the jukebox timeline and all listeners' audio together. Returning to the jukebox resumes both.
+- Reloading resources (for example changing language) or the sound engine could destroy the local stream without rebuilding it, leaving the interface moving with no audio. A `SoundEngine.reload` mixin now rebuilds active local streams at their saved position after the reload, preserving user pause, singleplayer menu pause, rate, range and volume.
+
+### Verification
+
+- The full 1.0.0 regression flow passed on 1.1.0 (`MUSICDISCSTEST PASS`), including interface controls, seek/pause/resume, rate, volume/boost, distance fade, loop, upload and Eject.
+- The extended 1.1.0 run checked ESC pause synchronization, paused resource-reload recovery and resume on returning to the interface; denyuse blocking interface opening, pause, toggle, Eject and disc insertion; denylisten stopping active audio and blocking later playback; allowuse/allowlisten restoring the next permitted action; ignore/unignore by uploader UUID using a second player profile for command resolution; and final creative-mode reset.
+
 ## 1.0.0 — initial public release (2027-01-01)
 
 ### Music and jukebox
